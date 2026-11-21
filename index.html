@@ -15,7 +15,7 @@
       --muted: #6b6b6b;
       --faint: #e8e6e1;
       --bg: #fbfaf7;
-      --accent: #c2532d;
+      --accent: #a30d0d;
       --col: clamp(320px, 32vw, 580px);
     }
 
@@ -81,6 +81,12 @@
     }
     .authors span { white-space: nowrap; }
     .authors .note { display: block; margin-top: 0.35rem; font-size: 0.8rem; }
+
+    .affil {
+      margin: 0.6rem 0 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
 
     .links {
       display: flex;
@@ -153,6 +159,7 @@
 
     footer {
       margin-top: 4rem;
+      text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
     }
@@ -169,7 +176,7 @@
       <!-- two overlapping circles: a person and an agent, learning together -->
       <svg class="mark" viewBox="0 0 44 28" aria-hidden="true">
         <circle cx="14" cy="14" r="12.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-        <circle cx="30" cy="14" r="12.5" fill="none" stroke="#c2532d" stroke-width="1.5"/>
+        <circle cx="30" cy="14" r="12.5" fill="none" stroke="#a30d0d" stroke-width="1.5"/>
       </svg>
 
       <h1>Upskilling<span class="together">Together</span></h1>
@@ -188,6 +195,8 @@
         <span>Tatsunori Hashimoto</span>,
         <span>Diyi Yang</span>
         <span class="note">*Equal contribution</span>
+      </p>
+      <p class="affil">Stanford University
       </p>
 
       <ul class="links">
@@ -246,7 +255,7 @@
 }</pre>
     </section>
 
-    <footer>SALT &middot; Stanford University</footer>
+    <footer>&copy; 2026 <a href="https://saltlab.stanford.edu/">SALT</a></footer>
   </main>
 
   <script>
