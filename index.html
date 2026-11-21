@@ -80,6 +80,7 @@
       color: var(--muted);
     }
     .authors span { white-space: nowrap; }
+    .authors a { color: inherit; }
     .authors .note { display: block; margin-top: 0.35rem; font-size: 0.8rem; }
 
     .affil {
@@ -154,8 +155,12 @@
       font-size: 0.74rem;
       line-height: 1.6;
       color: #444;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
     }
+    pre span { display: block; }
+    /* hanging indent so wrapped lines align after "author  = {" */
+    pre span.f { padding-left: 13ch; text-indent: -13ch; }
 
     footer {
       margin-top: 4rem;
@@ -183,17 +188,17 @@
       <p class="subtitle">Learning workplace skills with AI agents</p>
 
       <p class="authors">
-        <span>Vishakh Padmakumar*</span>,
-        <span>John Yang*</span>,
-        <span>Joachim Baumann</span>,
-        <span>Michael J. Ryan</span>,
-        <span>Valerie Chen</span>,
+        <span><a href="https://vishakhpk.github.io/">Vishakh Padmakumar*</a></span>,
+        <span><a href="https://john-b-yang.github.io/">John Yang*</a></span>,
+        <span><a href="https://joe-baumann.com/">Joachim Baumann</a></span>,
+        <span><a href="https://michryan.com/">Michael J. Ryan</a></span>,
+        <span><a href="https://valeriechen.github.io/">Valerie Chen</a></span>,
         <span>Vincent Huang</span>,
         <span>Jennifer Wang</span>,
-        <span>Zora Zhiruo Wang</span>,
-        <span>Erik Brynjolfsson</span>,
-        <span>Tatsunori Hashimoto</span>,
-        <span>Diyi Yang</span>
+        <span><a href="https://zorazrw.github.io/">Zora Zhiruo Wang</a></span>,
+        <span><a href="https://www.brynjolfsson.com/">Erik Brynjolfsson</a></span>,
+        <span><a href="https://thashim.github.io/">Tatsunori Hashimoto</a></span>,
+        <span><a href="https://cs.stanford.edu/~diyiy/">Diyi Yang</a></span>
         <span class="note">*Equal contribution</span>
       </p>
       <p class="affil">Stanford University
@@ -242,17 +247,7 @@
         <h2>Citation</h2>
         <button class="copy" type="button" onclick="copyCite(this)">Copy</button>
       </div>
-<pre id="bibtex">@article{padmakumar2026upskilling,
-  title   = {Upskilling Together: Learning Workplace
-             Skills with AI Agents},
-  author  = {Padmakumar, Vishakh and Yang, John and
-             Baumann, Joachim and Ryan, Michael J. and
-             Chen, Valerie and Huang, Vincent and
-             Wang, Jennifer and Wang, Zora Zhiruo and
-             Brynjolfsson, Erik and Hashimoto, Tatsunori
-             and Yang, Diyi},
-  year    = {2026}
-}</pre>
+<pre id="bibtex"><span class="e">@article{padmakumar2026upskilling,</span><span class="f">  title   = {Upskilling Together: Learning Workplace Skills with AI Agents},</span><span class="f">  author  = {Padmakumar, Vishakh and Yang, John and Baumann, Joachim and Ryan, Michael J. and Chen, Valerie and Huang, Vincent and Wang, Jennifer and Wang, Zora Zhiruo and Brynjolfsson, Erik and Hashimoto, Tatsunori and Yang, Diyi},</span><span class="f">  year    = {2026}</span><span class="e">}</span></pre>
     </section>
 
     <footer>&copy; 2026 <a href="https://saltlab.stanford.edu/">SALT</a></footer>
@@ -260,7 +255,8 @@
 
   <script>
     function copyCite(btn) {
-      navigator.clipboard.writeText(document.getElementById("bibtex").textContent);
+      const lines = [...document.querySelectorAll("#bibtex span")].map(s => s.textContent);
+      navigator.clipboard.writeText(lines.join("\n"));
       btn.textContent = "Copied";
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     }
