@@ -16,7 +16,7 @@
       --faint: #e8e6e1;
       --bg: #fbfaf7;
       --accent: #a30d0d;
-      --col: clamp(320px, 32vw, 580px);
+      --col: min(680px, 100vw - 3rem);
     }
 
     * { box-sizing: border-box; }
@@ -170,8 +170,7 @@
     }
 
     @media (max-width: 640px) {
-      :root { --col: auto; }
-      main { margin: 0 1.5rem; padding-top: 12vh; }
+      main { padding-top: 12vh; }
     }
   </style>
 </head>
